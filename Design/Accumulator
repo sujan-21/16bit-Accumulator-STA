@@ -1,0 +1,30 @@
+module Accumulator (
+    input wire [15:0]data,
+    input wire clk,
+    input reset,
+    input wire enable,
+    output wire [15:0]q,
+    output wire carry_out
+);
+    reg [15:0] q_reg;
+    reg carry_reg;
+
+    assign q = q_reg;
+    assign carry_out = carry_reg;
+
+    always @(posedge clk) begin
+        if(reset)begin
+            q <= 16'b0;
+            carry_out <= 1'b0;
+        end
+        else begin
+            if(enable)begin
+                {carry_out,q} <= {1'b0,data} + {1'b0,q};
+            end
+            else begin
+                q <= q;
+            end
+        end
+    end
+    
+endmodule
